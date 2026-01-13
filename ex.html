@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smooth Progress Preloader</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            overflow: hidden; /* Prevent scrolling during preload */
+            background-color: #f4f4f4; /* Light gray background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .preloader {
+            text-align: center;
+            display: block;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loading-text {
+          text-align: center;
+          width: 100%;
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 200%;
+            height: 5px;
+            background-color: #ddd;
+            margin: 0 auto;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress {
+            width: 0px;
+            height: 100%;
+            background-color: #4caf50; /* Green color */
+            transition: width 0.1s ease-in-out;
+        }
+
+        .percentage {
+            font-size: 16px;
+            color: #555;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="preloader">
+        <div class="loading-text">Loading...</div>
+        <div class="progress-bar">
+            <div class="progress"></div>
+        </div>
+        <div class="percentage">0%</div>
+    </div>
+
+    <script>
+        let progress = 0;
+        const progressBar = document.querySelector('.progress');
+        const percentageText = document.querySelector('.percentage');
+
+        const interval = setInterval(() => {
+            if (progress < 100) {
+                progress++;
+                progressBar.style.width = progress + '%';
+                percentageText.textContent = progress + '%';
+            } else {
+                clearInterval(interval);
+                document.body.innerHTML = `
+                    <h1 style="text-align: center;">Welcome to Our Website!</h1>
+                    <p style="text-align: center;">Enjoy the best experience.</p>`;
+            }
+        }, 50); // Smooth update every 50ms
+    </script>
+</body>
+</html>

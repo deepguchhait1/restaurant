@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Grand Project</title>
+    <link rel="icon" type="icon" href="./assets/image/hover-logo.png">
+    <link rel="stylesheet" href="./assets/Owl/CSS/owl.carousel.min.css">
+    <link rel="stylesheet" href="./assets/Owl/CSS/owl.theme.default.min.css">
+    <link rel="stylesheet" href="assets/font_awsame/font-awesome-4.7.0/css/all.min.css">
+    <link rel="stylesheet" href="./assets/AOS/aos.css">
+
+    <link href="assets/bootstrap-5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <style>
+    .tab-titles{
+        display: flex;
+        margin: 20px 0 40px;
+    }
+    .tab-links{
+        margin-right: 40px;
+        font-size: 18px;
+        font-weight: 500;
+        cursor: pointer;
+        position: relative;   
+    }
+    .tab-links::after{
+        content: '';
+        width: 0;
+        height: 3px;
+        background: #ff004f;
+        position: absolute;
+        left: 0;
+        bottom:-8px;
+        transition: 0.5s;
+    }
+    .tab-links.active-link::after{
+        width: 100%;
+    }
+    .tab-contents ul li span{
+        color: #b54769 ;
+        font-size: 14px;
+    }
+    .tab-contents{
+        display: none;
+    }
+    .tab-contents.active-tab{
+        display: block;
+    }
+    </style>
+  </head>
+  <body>
+      <div class="contanier">
+          <div class="d-flex justify-content-center align-items-center" style="height: 100vh;">
+            <div class="">
+                   <div class="tab-titles">
+                      <p class="tab-links active-link" onclick="opentab('all')">All</p>
+                      <p class="tab-links" onclick="opentab('skills')">Skills</p>
+                      <p class="tab-links" onclick="opentab('experience')">Experience</p>
+                      <p class="tab-links" onclick="opentab('education')">Education</p>
+                   </div>
+                   <div class="tab-contents active-tab" id="all">
+                        <h1 class="text-center ">DEEP</h1>                  
+                    </div>
+                   <div class="tab-contents" id="skills" >
+                     <h1 class="text-center ">Debanjan</h1>
+                  </div>
+                  <div class="tab-contents" id="experience">
+                      <h1 class="text-center ">Sayan</h1>
+                  </div>
+                  <div class="tab-contents" id="education">
+                    <h1 class="text-center ">Sujit</h1>
+                  </div>
+              </div>
+          </div>
+      </div>
+  <script src="assets/bootstrap-5.3.3/js/bootstrap.bundle.min.js"></script>
+  <!-- <script src="assets/javascript/script.js"></script> -->
+  <script src="./assets/Jquery/jquery.min.js"></script>
+  <script src="./assets/Owl/JS/owl.carousel.min.js"></script>
+  <script src="./assets/AOS/aos.js"></script>
+  <script>
+    var tablinks = document.getElementsByClassName("tab-links");
+    var tabcontents = document.getElementsByClassName("tab-contents");
+    function opentab(tabname){
+        for(tablink of tablinks){
+            tablink.classList.remove("active-link");
+        }
+        for(tabcontent of tabcontents){
+            tabcontent.classList.remove("active-tab");
+        }
+        event.currentTarget.classList.add("active-link");
+        document.getElementById(tabname).classList.add("active-tab");
+    }
+  </script>
+  </body>
+</html>
